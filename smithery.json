@@ -1,0 +1,48 @@
+{
+  "name": "coqui-tts",
+  "description": "MCP server for Coqui TTS - Text-to-Speech synthesis with voice cloning",
+  "version": "1.0.0",
+  "author": "s.lfr",
+  "license": "MIT",
+  "runtime": "node",
+  "main": "index.js",
+  "dependencies": {
+    "system": ["python3", "pip", "ffmpeg"],
+    "python": ["TTS"]
+  },
+  "environment": {
+    "NODE_VERSION": ">=18.0.0"
+  },
+  "capabilities": {
+    "tools": true,
+    "resources": false,
+    "prompts": false
+  },
+  "tools": [
+    {
+      "name": "speak",
+      "description": "Convert text to speech using Coqui TTS"
+    },
+    {
+      "name": "list_models",
+      "description": "List available TTS models"
+    },
+    {
+      "name": "synthesize_long_text",
+      "description": "Synthesize longer text with automatic chunking"
+    },
+    {
+      "name": "clone_voice",
+      "description": "Clone a voice from an audio sample"
+    }
+  ],
+  "tags": [
+    "tts",
+    "text-to-speech",
+    "voice-synthesis",
+    "voice-cloning",
+    "audio",
+    "ai",
+    "coqui"
+  ]
+}
