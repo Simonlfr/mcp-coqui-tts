@@ -1,0 +1,29 @@
+# Smithery configuration file: https://smithery.ai/docs/config#smitheryyaml
+
+build:
+  dockerBuildPath: ./
+
+startCommand:
+  type: stdio
+  configSchema:
+    # JSON Schema defining the configuration options for the MCP.
+    type: object
+    properties:
+      mode:
+        type: string
+        enum: ["stub", "local"]
+        default: "stub"
+        description: "Operation mode: 'stub' for Smithery deployment (no actual TTS), 'local' for full Coqui TTS functionality"
+      model:
+        type: string
+        default: "tts_models/en/ljspeech/tacotron2-DDC"
+        description: "TTS model to use (only applies in local mode)"
+  commandFunction: |
+    (config) => ({
+      command: 'docker',
+      args: ['run', '-i', '--rm', 'mcp-coqui-tts'],
+      env: {
+        MODE: config.mode || 'stub',
+        DEFAULT_MODEL: config.model || 'tts_models/en/ljspeech/tacotron2-DDC'
+      }
+    })

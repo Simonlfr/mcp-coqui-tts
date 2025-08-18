@@ -20,7 +20,8 @@
         "voice-synthesis",
         "voice-cloning",
         "ai",
-        "speech"
+        "speech",
+        "smithery"
     ],
     "author": "s.lfr",
     "license": "MIT",
