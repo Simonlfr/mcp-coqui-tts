@@ -1,0 +1,8 @@
+node_modules/
+*.log
+.DS_Store
+test.js
+examples.md
+.git/
+.gitignore
+smithery.json

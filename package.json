@@ -1,45 +1,45 @@
 {
-  "name": "@s.lfr/mcp-coqui-tts",
-  "version": "1.0.0",
-  "description": "MCP server for Coqui TTS - Text-to-Speech synthesis with voice cloning",
-  "main": "index.js",
-  "type": "module",
-  "bin": {
-    "mcp-coqui-tts": "./index.js"
-  },
-  "scripts": {
-    "start": "node index.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "keywords": [
-    "mcp",
-    "llm",
-    "tts",
-    "text-to-speech",
-    "coqui",
-    "voice-synthesis",
-    "voice-cloning",
-    "ai",
-    "speech"
-  ],
-  "author": "s.lfr",
-  "license": "MIT",
-  "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.17.3"
-  },
-  "devDependencies": {},
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/yourusername/mcp-coqui-tts.git"
-  },
-  "bugs": {
-    "url": "https://github.com/yourusername/mcp-coqui-tts/issues"
-  },
-  "homepage": "https://github.com/yourusername/mcp-coqui-tts#readme",
-  "engines": {
-    "node": ">=18.0.0"
-  },
-  "publishConfig": {
-    "access": "public"
-  }
+    "name": "@s.lfr/mcp-coqui-tts",
+    "version": "1.0.0",
+    "description": "MCP server for Coqui TTS - Text-to-Speech synthesis with voice cloning",
+    "main": "index.js",
+    "type": "module",
+    "bin": {
+        "mcp-coqui-tts": "./index.js"
+    },
+    "scripts": {
+        "start": "node index.js",
+        "test": "echo \"Error: no test specified\" && exit 1"
+    },
+    "keywords": [
+        "mcp",
+        "llm",
+        "tts",
+        "text-to-speech",
+        "coqui",
+        "voice-synthesis",
+        "voice-cloning",
+        "ai",
+        "speech"
+    ],
+    "author": "s.lfr",
+    "license": "MIT",
+    "dependencies": {
+        "@modelcontextprotocol/sdk": "^1.17.3"
+    },
+    "devDependencies": {},
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/Simonlfr/mcp-coqui-tts.git"
+    },
+    "bugs": {
+        "url": "https://github.com/Simonlfr/mcp-coqui-tts/issues"
+    },
+    "homepage": "https://github.com/Simonlfr/mcp-coqui-tts#readme",
+    "engines": {
+        "node": ">=18.0.0"
+    },
+    "publishConfig": {
+        "access": "public"
+    }
 }

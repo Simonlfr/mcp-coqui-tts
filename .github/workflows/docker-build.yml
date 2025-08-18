@@ -1,0 +1,27 @@
+name: Docker Build Test
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Build Docker image
+      run: docker build -t mcp-coqui-tts:test .
+    
+    - name: Test Docker image
+      run: |
+        echo '{"method": "tools/list", "jsonrpc": "2.0", "id": 1}' | \
+        docker run -i mcp-coqui-tts:test | \
+        grep -q "speak"
+        
+    - name: Check TTS installation
+      run: |
+        docker run --entrypoint tts mcp-coqui-tts:test --help

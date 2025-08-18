@@ -1,0 +1,15 @@
+node_modules
+npm-debug.log
+.git
+.gitignore
+.DS_Store
+*.md
+test.js
+examples.md
+.env
+.vscode
+.idea
+*.wav
+*.mp3
+__pycache__
+*.pyc
