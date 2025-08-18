@@ -9,21 +9,15 @@ startCommand:
     # JSON Schema defining the configuration options for the MCP.
     type: object
     properties:
-      mode:
-        type: string
-        enum: ["stub", "local"]
-        default: "stub"
-        description: "Operation mode: 'stub' for Smithery deployment (no actual TTS), 'local' for full Coqui TTS functionality"
       model:
         type: string
         default: "tts_models/en/ljspeech/tacotron2-DDC"
-        description: "TTS model to use (only applies in local mode)"
+        description: "TTS model to use (stub mode always returns friendly errors)"
   commandFunction: |
     (config) => ({
-      command: 'docker',
-      args: ['run', '-i', '--rm', 'mcp-coqui-tts'],
+      command: 'node',
+      args: ['index-stub.js'],
       env: {
-        MODE: config.mode || 'stub',
         DEFAULT_MODEL: config.model || 'tts_models/en/ljspeech/tacotron2-DDC'
       }
     })
