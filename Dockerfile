@@ -19,18 +19,16 @@ RUN npm ci --only=production
 COPY . .
 
 # Create a startup script that handles mode selection
-RUN cat > /app/start.sh << 'EOF'
-#!/bin/sh
-MODE=${MODE:-stub}
-
-if [ "$MODE" = "stub" ]; then
-    echo "Starting in stub mode (no TTS installation)" >&2
-    exec node index-stub.js
-else
-    echo "Starting in local mode (checking for TTS)" >&2
-    exec node index.js
-fi
-EOF
+RUN echo '#!/bin/sh' > /app/start.sh && \
+    echo 'MODE=${MODE:-stub}' >> /app/start.sh && \
+    echo '' >> /app/start.sh && \
+    echo 'if [ "$MODE" = "stub" ]; then' >> /app/start.sh && \
+    echo '    echo "Starting in stub mode (no TTS installation)" >&2' >> /app/start.sh && \
+    echo '    exec node index-stub.js' >> /app/start.sh && \
+    echo 'else' >> /app/start.sh && \
+    echo '    echo "Starting in local mode (checking for TTS)" >&2' >> /app/start.sh && \
+    echo '    exec node index.js' >> /app/start.sh && \
+    echo 'fi' >> /app/start.sh
 
 # Make startup script executable
 RUN chmod +x /app/start.sh
