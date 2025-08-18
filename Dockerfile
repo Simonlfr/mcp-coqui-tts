@@ -1,27 +1,11 @@
-# Use Python 3.11 as base image (includes Node via nodesource)
-FROM python:3.11-slim
+# Simple Dockerfile for Smithery - without Coqui TTS for now
+# We'll make it work as a stub first, then add TTS later
 
-# Install Node.js 20.x
-RUN apt-get update && \
-    apt-get install -y curl && \
-    curl -fsSL https://deb.nodesource.com/setup_20.x | bash - && \
-    apt-get install -y nodejs
+FROM node:20-alpine
 
-# Install system dependencies for Coqui TTS
-RUN apt-get update && apt-get install -y \
-    ffmpeg \
-    build-essential \
-    libsndfile1 \
-    git \
-    && rm -rf /var/lib/apt/lists/*
-
-# Create app directory
 WORKDIR /app
 
-# Install Coqui TTS globally
-RUN pip install --no-cache-dir coqui-tts
-
-# Copy package files first (for better caching)
+# Copy package files
 COPY package*.json ./
 
 # Install Node.js dependencies
@@ -30,11 +14,9 @@ RUN npm ci --only=production
 # Copy application code
 COPY . .
 
-# Pre-download the default model to speed up first run
-RUN tts --text "initialization" \
-    --model_name "tts_models/en/ljspeech/tacotron2-DDC" \
-    --out_path /tmp/init.wav && \
-    rm -f /tmp/init.wav
+# Use stub version for Smithery (no Python/TTS dependencies)
+RUN mv index-stub.js index-smithery.js
 
-# The MCP server communicates via stdio
-ENTRYPOINT ["node", "index.js"]
+# The MCP server runs via stdio
+# Use the stub version that doesn't require Coqui TTS
+ENTRYPOINT ["node", "index-smithery.js"]
